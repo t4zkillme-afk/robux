@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RobuxHub — Robux sotib olishning eng oson yo‘li</title>
+<meta name="description" content="Tezkor, qulay va ishonchli Robux donate xizmati.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07040f;--v:#7c3aed;--v2:#a855f7;--n:#22f3ff;--p:#ff3cac;--tx:#f3eeff;--mu:#a99ec7;--gl:rgba(255,255,255,.06);--bd:rgba(168,85,247,.28)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.6 Manrope,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo,.btn,b{font-family:Unbounded,sans-serif}
+a{color:inherit;text-decoration:none}
+.glass{background:var(--gl);border:1px solid var(--bd);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:22px;box-shadow:0 20px 60px rgba(60,10,140,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0,#1b0b3a,var(--bg) 70%)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 14s ease-in-out infinite}
+.o1{width:480px;height:480px;background:var(--v);top:-120px;left:-120px}.o2{width:380px;height:380px;background:var(--p);right:-100px;top:35%;animation-delay:-5s;opacity:.3}.o3{width:420px;height:420px;background:var(--n);bottom:-160px;left:30%;animation-delay:-9s;opacity:.2}
+.grid{position:absolute;inset:0;background:linear-gradient(rgba(168,85,247,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.08) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 75%)}
+@keyframes float{50%{transform:translate(60px,40px) scale(1.15)}}
+#loader{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .6s,visibility .6s}
+#loader.off{opacity:0;visibility:hidden}.gem.big{width:64px;height:64px;animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gem{display:inline-block;width:28px;height:28px;background:linear-gradient(135deg,var(--n),var(--v2) 55%,var(--p));clip-path:polygon(50% 0,100% 35%,80% 100%,20% 100%,0 35%);filter:drop-shadow(0 0 10px var(--v2))}
+.gem.huge{width:230px;height:230px;animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 0 50px var(--v2))}
+@keyframes bob{50%{transform:translateY(-22px) rotate(6deg)}}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 24px));z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 14px 10px 20px;border-radius:999px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+#menu{display:flex;gap:26px;color:var(--mu);font-weight:600;font-size:14px}#menu a:hover{color:var(--n)}
+#burger{display:none;background:none;border:0;width:34px;height:34px;cursor:pointer}#burger span{display:block;height:2px;background:#fff;margin:7px 4px;transition:.3s}
+.btn{position:relative;border:0;cursor:pointer;color:#fff;font-weight:800;font-size:14px;padding:16px 30px;border-radius:14px;background:linear-gradient(135deg,var(--v),var(--p));box-shadow:0 6px 0 #4c1d95,0 14px 34px rgba(168,85,247,.5);transition:transform .15s,box-shadow .15s,filter .2s;overflow:hidden}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.15);box-shadow:0 9px 0 #4c1d95,0 20px 44px rgba(255,60,172,.5)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #4c1d95}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .6s}.btn:hover::after{left:130%}
+.btn.sm{padding:11px 20px;font-size:12px;border-radius:999px;box-shadow:0 0 22px rgba(168,85,247,.5)}
+.btn.ghost{background:transparent;border:1px solid var(--n);color:var(--n);box-shadow:0 0 20px rgba(34,243,255,.25)}
+.btn:disabled{opacity:.5;cursor:wait}
+.hero{max-width:1120px;margin:0 auto;padding:150px 20px 60px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;min-height:100vh}
+.pill{display:inline-block;padding:6px 16px;border:1px solid var(--bd);border-radius:99px;color:var(--n);font-size:13px;font-weight:700;background:var(--gl)}
+h1{font-size:clamp(30px,5.2vw,58px);line-height:1.12;margin:20px 0;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--n),var(--v2),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(168,85,247,.6))}
+.hero p{color:var(--mu);font-size:19px}.cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px}
+.hero-art{position:relative;height:460px;display:grid;place-items:center}
+.ring{position:absolute;width:380px;height:380px;border-radius:50%;border:2px dashed var(--bd);animation:spin 30s linear infinite}
+.cube{position:absolute;width:64px;height:64px;border-radius:14px;background:var(--gl);border:1px solid var(--n);box-shadow:0 0 30px rgba(34,243,255,.35);animation:bob 6s ease-in-out infinite}
+.c1{top:30px;right:30px}.c2{bottom:60px;left:10px;border-color:var(--p);box-shadow:0 0 30px rgba(255,60,172,.4);animation-delay:-2s}.c3{bottom:20px;right:70px;width:40px;height:40px;animation-delay:-4s}
+.stats{max-width:1000px;margin:0 auto;padding:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;position:relative}
+.stats b{display:block;font-size:34px;color:var(--n);text-shadow:0 0 20px var(--n)}.stats span{color:var(--mu);font-size:13px}.stats small{position:absolute;bottom:6px;right:18px;color:var(--mu);font-size:11px}
+.sec{max-width:1120px;margin:0 auto;padding:100px 20px 0;text-align:center}.sec.narrow{max-width:760px;text-align:left}.sec.narrow h2{text-align:center;margin-bottom:24px}
+h2{font-size:clamp(26px,4vw,42px);font-weight:800}.sub{color:var(--mu);margin:8px 0 40px}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;perspective:900px}
+.pack{padding:30px 20px;position:relative;transition:transform .2s,border-color .3s,box-shadow .3s;transform-style:preserve-3d}
+.pack:hover{border-color:var(--n);box-shadow:0 0 40px rgba(34,243,255,.3)}
+.pack .gem{width:84px;height:84px;margin-bottom:14px;animation:bob 5s ease-in-out infinite}
+.pack h3{font-size:26px}.pack .price{color:var(--mu);margin:6px 0 20px;font-weight:700}.pack .btn{width:100%}
+.pack.hot{border-color:var(--p);box-shadow:0 0 50px rgba(255,60,172,.3)}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--p),var(--v));padding:5px 16px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 0 20px var(--p)}
+.steps,.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:40px}
+.steps>div,.reviews blockquote{padding:30px;text-align:left}.steps b{font-size:40px;color:var(--v2);text-shadow:0 0 20px var(--v2)}.steps p{color:var(--mu)}
+blockquote{font-size:18px}cite{display:block;margin-top:14px;color:var(--n);font-size:13px;font-style:normal}
+details{padding:18px 24px;margin-bottom:12px;cursor:pointer}summary{font-weight:700;list-style:none;display:flex;justify-content:space-between}summary::after{content:"+";color:var(--n);font-size:22px;line-height:1}details[open] summary::after{content:"–"}details p{color:var(--mu);margin-top:10px}
+.foot{max-width:1120px;margin:110px auto 24px;padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;color:var(--mu);font-size:14px;width:calc(100% - 24px)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,2,12,.75);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;overflow:auto}.modal[hidden]{display:none}
+.box{width:min(480px,100%);padding:32px 26px;position:relative;background:rgba(20,10,40,.92);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.x{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--mu);font-size:20px;cursor:pointer}
+.box h3{font-size:22px;margin-bottom:6px}.box p{color:var(--mu)}
+.sum{display:flex;justify-content:space-between;padding:14px 18px;margin:18px 0;border-radius:14px;background:rgba(124,58,237,.18);border:1px solid var(--bd);font-weight:700}
+input[type=text]{width:100%;padding:15px 18px;margin:14px 0;border-radius:14px;border:1px solid var(--bd);background:rgba(0,0,0,.4);color:#fff;font:inherit;outline:0}input:focus{border-color:var(--n);box-shadow:0 0 18px rgba(34,243,255,.3)}
+.card{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:16px;border-radius:14px;margin:14px 0;background:linear-gradient(135deg,#3b0f8c,#1b0b3a);border:1px solid var(--v2);font:700 18px Unbounded,sans-serif;letter-spacing:1px}
+.card small{display:block;font:400 12px Manrope;color:var(--mu);letter-spacing:0}
+.copy{background:var(--n);color:#000;border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer}
+.drop{display:block;text-align:center;padding:22px;border:2px dashed var(--bd);border-radius:14px;cursor:pointer;margin-bottom:18px;color:var(--mu)}.drop:hover{border-color:var(--n)}
+.drop img{max-width:100%;max-height:180px;border-radius:10px;margin-top:10px}
+.box .btn{width:100%}.oid{font:800 24px Unbounded;color:var(--n);text-shadow:0 0 16px var(--n);margin:12px 0}
+.ord{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.st{padding:3px 12px;border-radius:99px;font-size:12px;font-weight:700;background:#f5b30133;color:#ffd24a}.st.ok{background:#22c55e33;color:#4ade80}.st.no{background:#ef444433;color:#f87171}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:90;display:grid;gap:10px}
+.toast{padding:14px 20px;border-radius:14px;background:rgba(20,10,40,.95);border:1px solid var(--n);box-shadow:0 0 24px rgba(34,243,255,.3);animation:pop .3s}.toast.err{border-color:var(--p)}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;text-align:center;padding-top:120px}.cta{justify-content:center}.hero-art{height:300px}.gem.huge{width:150px;height:150px}.ring{width:260px;height:260px}
+ .stats{grid-template-columns:repeat(2,1fr);margin:0 12px}#burger{display:block}.nav>.btn{display:none}
+ #menu{position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;background:rgba(15,8,32,.96);border:1px solid var(--bd);border-radius:22px;max-height:0;overflow:hidden;opacity:0;transition:.3s}
+ #menu.open{max-height:300px;opacity:1}#menu a{padding:16px 24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.av{position:absolute;animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(168,85,247,.7))}
+.a1{width:84px;top:10px;right:0}.a2{width:104px;bottom:20px;left:-6px;animation-delay:-2s}.a3{width:68px;bottom:0;right:56px;animation-delay:-4s}
+.pack .gem{clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);position:relative;display:block;margin:0 auto 14px}
+.pack .gem::after{content:"";position:absolute;inset:26%;background:rgba(10,4,25,.85);clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)}
+@media(max-width:860px){.a1{width:64px}.a2{width:80px}.a3{width:52px}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="gem big"></div><p>RobuxHub yuklanmoqda…</p></div>
+<div class="bg"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><div class="grid"></div></div>
+
+<header class="nav glass">
+  <a href="#top" class="logo"><span class="gem"></span>RobuxHub</a>
+  <nav id="menu">
+    <a href="#paketlar">Paketlar</a><a href="#qanday">Qanday ishlaydi</a><a href="#fikrlar">Fikrlar</a><a href="#faq">Savollar</a>
+  </nav>
+  <button class="btn sm" data-scroll="#paketlar">Sotib olish</button>
+  <button id="burger" aria-label="Menyu"><span></span><span></span></button>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-text">
+    <span class="pill">● Onlayn · 24/7 qabul</span>
+    <h1>ROBUX SOTIB OLISHNING <em>ENG OSON</em> YO‘LI!</h1>
+    <p>Tezkor, qulay va ishonchli to‘lov tizimi</p>
+    <div class="cta"><button class="btn" data-scroll="#paketlar">HOZIROQ BOSHLASH</button><button class="btn ghost" data-scroll="#qanday">Qanday ishlaydi?</button></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg class="av a1" viewBox="0 0 60 100"><rect x="6" y="26" width="10" height="30" rx="3" fill="#f5c98a"/><rect x="44" y="26" width="10" height="30" rx="3" fill="#f5c98a"/><rect x="16" y="58" width="13" height="36" rx="3" fill="#1e1b4b"/><rect x="31" y="58" width="13" height="36" rx="3" fill="#1e1b4b"/><rect x="16" y="26" width="28" height="32" rx="3" fill="#7c3aed"/><rect x="22" y="38" width="16" height="6" rx="2" fill="#22f3ff"/><rect x="19" y="3" width="22" height="22" rx="4" fill="#f5c98a"/><rect x="25" y="11" width="3.5" height="5" rx="1" fill="#111"/><rect x="31.5" y="11" width="3.5" height="5" rx="1" fill="#111"/><path d="M26 19q4 3 8 0" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="19" y="3" width="22" height="6" rx="3" fill="#22f3ff"/></svg><svg class="av a2" viewBox="0 0 60 100"><rect x="6" y="26" width="10" height="30" rx="3" fill="#e8b07a"/><rect x="44" y="26" width="10" height="30" rx="3" fill="#e8b07a"/><rect x="16" y="58" width="13" height="36" rx="3" fill="#2a1050"/><rect x="31" y="58" width="13" height="36" rx="3" fill="#2a1050"/><rect x="16" y="26" width="28" height="32" rx="3" fill="#ff3cac"/><rect x="22" y="38" width="16" height="6" rx="2" fill="#fde047"/><rect x="19" y="3" width="22" height="22" rx="4" fill="#e8b07a"/><rect x="25" y="11" width="3.5" height="5" rx="1" fill="#111"/><rect x="31.5" y="11" width="3.5" height="5" rx="1" fill="#111"/><path d="M26 19q4 3 8 0" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="19" y="3" width="22" height="6" rx="3" fill="#fde047"/></svg><svg class="av a3" viewBox="0 0 60 100"><rect x="6" y="26" width="10" height="30" rx="3" fill="#f9d9a8"/><rect x="44" y="26" width="10" height="30" rx="3" fill="#f9d9a8"/><rect x="16" y="58" width="13" height="36" rx="3" fill="#3b0f8c"/><rect x="31" y="58" width="13" height="36" rx="3" fill="#3b0f8c"/><rect x="16" y="26" width="28" height="32" rx="3" fill="#22f3ff"/><rect x="22" y="38" width="16" height="6" rx="2" fill="#ff3cac"/><rect x="19" y="3" width="22" height="22" rx="4" fill="#f9d9a8"/><rect x="25" y="11" width="3.5" height="5" rx="1" fill="#111"/><rect x="31.5" y="11" width="3.5" height="5" rx="1" fill="#111"/><path d="M26 19q4 3 8 0" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="19" y="3" width="22" height="6" rx="3" fill="#ff3cac"/></svg>
+    <div class="gem huge"></div><div class="ring"></div>
+  </div>
+</section>
+
+<section class="stats glass">
+  <div><b data-n="12480">0</b><span>Bajarilgan buyurtma*</span></div>
+  <div><b data-n="8">0</b><span>Daqiqada o‘rtacha*</span></div>
+  <div><b data-n="99">0</b><span>% mamnun mijoz*</span></div>
+  <div><b data-n="24">0</b><span>Soat qo‘llab-quvvatlash</span></div>
+  <small>* Demo ma'lumotlar</small>
+</section>
+
+<section id="paketlar" class="sec">
+  <h2>Robux paketlari</h2><p class="sub">O‘zingizga mos paketni tanlang</p>
+  <div id="packs" class="packs"></div>
+</section>
+
+<section id="qanday" class="sec">
+  <h2>Qanday ishlaydi?</h2>
+  <div class="steps">
+    <div class="glass"><b>1</b><h3>Paketni tanlang</h3><p>Kerakli Robux miqdorini belgilang.</p></div>
+    <div class="glass"><b>2</b><h3>Username kiriting</h3><p>Roblox nomingizni yozing.</p></div>
+    <div class="glass"><b>3</b><h3>To‘lang va chek yuboring</h3><p>Kartaga o‘tkazing, chekni yuklang.</p></div>
+  </div>
+</section>
+
+<section id="fikrlar" class="sec">
+  <h2>Mijozlar fikrlari</h2><p class="sub">Demo fikrlar — o‘z haqiqiy sharhlaringiz bilan almashtiring</p>
+  <div class="reviews">
+    <blockquote class="glass">“Juda tez bo‘ldi, rahmat!”<cite>Aziz_Pro · 800 Robux</cite></blockquote>
+    <blockquote class="glass">“Qulay va tushunarli sayt.”<cite>NigoraGamer · 400 Robux</cite></blockquote>
+    <blockquote class="glass">“Do‘stlarimga ham tavsiya qildim.”<cite>Sardor777 · 2000 Robux</cite></blockquote>
+  </div>
+</section>
+
+<section id="faq" class="sec narrow">
+  <h2>Ko‘p beriladigan savollar</h2>
+  <details class="glass"><summary>Buyurtma qancha vaqtda bajariladi?</summary><p>Chek tasdiqlangach odatda bir necha daqiqa ichida.</p></details>
+  <details class="glass"><summary>Qaysi ma'lumot kerak?</summary><p>Faqat Roblox username va to‘lov cheki. Parol so‘ralmaydi.</p></details>
+  <details class="glass"><summary>Chek noto‘g‘ri bo‘lsa-chi?</summary><p>Buyurtma bekor qilinadi, Telegram orqali bog‘lanamiz.</p></details>
+  <details class="glass"><summary>Buyurtma holatini qanday bilaman?</summary><p>“Buyurtmalarim” tugmasi orqali: Kutilmoqda, Tasdiqlandi yoki Bekor qilindi.</p></details>
+</section>
+</main>
+
+<footer class="foot glass">
+  <a class="logo"><span class="gem"></span>RobuxHub</a>
+  <p>Roblox Corporation bilan bog‘liq emas. Barcha huquqlar himoyalangan © 2026</p>
+  <button class="btn ghost sm" id="myOrders">Buyurtmalarim</button>
+</footer>
+
+<div id="modal" class="modal" hidden><div class="box glass" role="dialog" aria-modal="true">
+  <button class="x" id="close" aria-label="Yopish">✕</button>
+  <div id="mBody"></div>
+</div></div>
+<div id="toasts"></div>
+<script>
+'use strict';
+/* ====== SOZLAMALAR: faqat shu yerni o'zgartiring ====== */
+const CONFIG={
+  cardNumber:'5614 6820 9022 3431',
+  cardOwner:'RUSTAMOV ZIYOVUDDIN',
+  rate:12000,   // 1$ = necha so'm (Markaziy bank kursi ~12 000)
+  markup:4000,  // har bir paketga qo'shiladigan summa (so'm)
+  packs:[
+    {r:40,usd:0.49},{r:80,usd:0.99},{r:400,usd:4.99},{r:560,usd:6.99},
+    {r:800,usd:9.99,hot:true},{r:1200,usd:14.99},{r:1700,usd:19.99},{r:2200,usd:24.99},
+    {r:3150,usd:34.99},{r:4500,usd:49.99},{r:10000,usd:99.99}
+  ],
+  endpoint:'/.netlify/functions/order'
+};
+CONFIG.packs.forEach(k=>k.p=Math.round((k.usd*CONFIG.rate+CONFIG.markup)/100)*100);
+const $=(s,r=document)=>r.querySelector(s);
+const fmt=n=>n.toLocaleString('uz-UZ').replace(/,/g,' ');
+const money=n=>fmt(n)+" so'm";
+const modal=$('#modal'),body=$('#mBody');
+let sel=null,user='',file=null;
+
+addEventListener('load',()=>setTimeout(()=>$('#loader').classList.add('off'),500));
+
+function toast(t,err){const d=document.createElement('div');d.className='toast'+(err?' err':'');d.textContent=t;$('#toasts').append(d);setTimeout(()=>d.remove(),3500)}
+
+/* paketlar */
+$('#packs').innerHTML=CONFIG.packs.map((k,i)=>`
+ <article class="pack glass${k.hot?' hot':''}" data-i="${i}">
+  ${k.hot?'<span class="badge">🔥 ENG MASHHUR</span>':''}
+  <div class="gem"></div><h3>${fmt(k.r)} Robux</h3>
+  <div class="price">${money(k.p)}</div>
+  <button class="btn" data-buy="${i}">SOTIB OLISH</button>
+ </article>`).join('');
+
+/* 3D tilt */
+document.querySelectorAll('.pack').forEach(c=>{
+  c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-6px)`});
+  c.addEventListener('pointerleave',()=>c.style.transform='');
+});
+
+/* hisoblagichlar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+  const el=e.target,t=+el.dataset.n,s=performance.now();
+  (function f(n){const k=Math.min((n-s)/1600,1);el.textContent=fmt(Math.round(t*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})(s);
+}),{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(e=>io.observe(e));
+
+/* navigatsiya */
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+document.querySelectorAll('[data-scroll]').forEach(b=>b.onclick=()=>$(b.dataset.scroll).scrollIntoView({behavior:'smooth'}));
+
+/* modal */
+const open=h=>{body.innerHTML=h;modal.hidden=false;document.body.style.overflow='hidden'};
+const close=()=>{modal.hidden=true;document.body.style.overflow=''};
+$('#close').onclick=close;modal.onclick=e=>{if(e.target===modal)close()};
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const summary=()=>`<div class="sum"><span>${fmt(sel.r)} Robux</span><span>${money(sel.p)}</span></div>`;
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;sel=CONFIG.packs[b.dataset.buy];file=null;stepUser()});
+
+function stepUser(){
+  open(`<h3>Roblox username</h3><p>Robux qaysi akkauntga yuborilsin?</p>${summary()}
+  <input type="text" id="u" placeholder="Masalan: Player123" maxlength="20" autocomplete="off" value="${user}">
+  <button class="btn" id="next">DAVOM ETISH</button>`);
+  const u=$('#u');u.focus();
+  const go=()=>{const v=u.value.trim();if(!/^[A-Za-z0-9_]{3,20}$/.test(v))return toast("Username 3–20 belgi: harf, raqam yoki _",1);user=v;stepPay()};
+  $('#next').onclick=go;u.onkeydown=e=>{if(e.key==='Enter')go()};
+}
+
+function stepPay(){
+  open(`<h3>To‘lov</h3><p>Aniq <b style="font-family:Manrope">${money(sel.p)}</b> o‘tkazing, so‘ng chekni yuklang.</p>${summary()}
+  <div class="card"><div><small>${CONFIG.cardOwner}</small><span id="cn">${CONFIG.cardNumber}</span></div><button class="copy" id="cp">Nusxa</button></div>
+  <label class="drop" id="dz"><input type="file" id="f" accept="image/*" hidden><span id="dt">📷 To‘lov cheki rasmini yuklash</span></label>
+  <button class="btn" id="send">CHEKNI TELEGRAMGA YUBORISH</button>`);
+  $('#cp').onclick=async()=>{const t=CONFIG.cardNumber.replace(/\s/g,'');try{await navigator.clipboard.writeText(t)}catch{const i=document.createElement('input');i.value=t;document.body.append(i);i.select();document.execCommand('copy');i.remove()}toast('Karta raqami nusxalandi ✓')};
+  $('#f').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return toast('Faqat rasm yuklang',1);
+    file=await shrink(f);$('#dt').innerHTML=`✓ Chek yuklandi<br><img src="${file}" alt="Chek">`};
+  $('#send').onclick=submit;
+}
+
+/* rasmni kichraytirish (Netlify limiti uchun) */
+function shrink(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(f)})}
+
+async function submit(){
+  if(!file)return toast('Avval chek rasmini yuklang',1);
+  const btn=$('#send');btn.disabled=true;btn.textContent='YUBORILMOQDA…';
+  try{
+    const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:user,robux:sel.r,price:sel.p,receipt:file})});
+    const d=await r.json();if(!r.ok||!d.id)throw new Error(d.error||'Server xatosi');
+    const o=JSON.parse(localStorage.getItem('orders')||'[]');o.unshift({id:d.id,u:user,r:sel.r,p:sel.p,s:'Kutilmoqda'});localStorage.setItem('orders',JSON.stringify(o.slice(0,20)));
+    open(`<div style="text-align:center"><div class="gem big" style="animation:bob 3s infinite;margin-bottom:10px"></div><h3>Buyurtma qabul qilindi!</h3><div class="oid">${d.id}</div>
+    <p>${user} · ${fmt(sel.r)} Robux<br><span class="st">Kutilmoqda</span></p><br><button class="btn" id="ok">YOPISH</button></div>`);
+    $('#ok').onclick=close;toast('Chek Telegramga yuborildi ✓');
+  }catch(err){toast('Xatolik: '+err.message,1);btn.disabled=false;btn.textContent='CHEKNI TELEGRAMGA YUBORISH'}
+}
+
+/* buyurtmalarim */
+$('#myOrders').onclick=()=>{
+  const o=JSON.parse(localStorage.getItem('orders')||'[]'),cl={'Tasdiqlandi':'ok','Bekor qilindi':'no'};
+  open(`<h3>Buyurtmalarim</h3>`+(o.length?o.map(x=>`<div class="ord"><span><b style="font-size:13px">${x.id}</b><br>${x.u} · ${fmt(x.r)} R</span><span class="st ${cl[x.s]||''}">${x.s}</span></div>`).join(''):'<p style="margin-top:12px">Hozircha buyurtma yo‘q. Birinchi paketingizni tanlang!</p>'));
+};
+</script>
+</body>
+</html>
